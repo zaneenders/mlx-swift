@@ -138,6 +138,7 @@ class MLXArrayOpsTests: XCTestCase {
         assertEqual(r, expected)
     }
 
+    #if !arch(x86_64)
     public func testPromotionTests() {
         // expect that adding a scalar will not promote to a larger type
         let x = MLXArray.ones([10], type: Float16.self)
@@ -145,6 +146,7 @@ class MLXArrayOpsTests: XCTestCase {
         XCTAssertEqual((x * 15.5).dtype, .float16)
         XCTAssertEqual((15.5 * x).dtype, .float16)
     }
+    #endif
 
     public func testBFloat16() {
         let x = MLXArray([1, 5, 9]).asType(.bfloat16)

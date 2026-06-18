@@ -45,11 +45,6 @@ final class WiredMemoryTests: XCTestCase {
             throw XCTSkip("Wired memory control only available on GPU devices.")
         }
 
-        let maxBytes = GPU.deviceInfo().maxRecommendedWorkingSetSize
-        guard maxBytes > 0 else {
-            throw XCTSkip("No recommended working set size available.")
-        }
-
         let manager = WiredMemoryManager.makeForTesting()
         let sumPolicy = SumPolicy()
         let customPolicy = DoubleSumPolicy()

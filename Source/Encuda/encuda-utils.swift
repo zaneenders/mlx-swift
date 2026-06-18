@@ -11,6 +11,13 @@ func searchForCommand(_ name: String) -> URL? {
     return nil
 }
 
+func cudaArchArgs() -> [String] {
+    if let arch = ProcessInfo.processInfo.environment["CUDA_ARCH"], !arch.isEmpty {
+        return ["-arch", arch]
+    }
+    return ["-arch", "native"]
+}
+
 extension Process {
     /**
      * When running on aarch64 Ubuntu 24 docker on Mac, it happens that

@@ -17,3 +17,14 @@ Note that `metal-cpp.patch` has been applied to the contents of that zip.
 ## fmt
 
 This is https://github.com/fmtlib/fmt.git tag 12.1.0
+
+## SPM CUDA dependencies (Linux only)
+
+CMake fetches these automatically. For SwiftPM on Linux, run `scripts/setup-spm-cuda-deps.sh`:
+
+| Dependency | Version | Source |
+|------------|---------|--------|
+| CCCL | v3.1.3 | https://github.com/NVIDIA/cccl |
+| cudnn-frontend | v1.16.0 | https://github.com/NVIDIA/cudnn-frontend |
+| CUTLASS | v4.3.5 | https://github.com/NVIDIA/cutlass |
+| NVTX | v3.1.1 | https://github.com/NVIDIA/NVTX |
