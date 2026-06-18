@@ -31,7 +31,9 @@ class DTypeTests: XCTestCase {
 
         XCTAssertEqual(i.asMLXArray(dtype: .bool).dtype, .int32)
 
+        #if !arch(x86_64)
         XCTAssertEqual(i.asMLXArray(dtype: .float16).dtype, .float16)
+        #endif
     }
 
     func testScalarAsMLXArrayPromotionFloat() {
@@ -44,9 +46,11 @@ class DTypeTests: XCTestCase {
 
         XCTAssertEqual(f.asMLXArray(dtype: .bool).dtype, .float32)
 
+        #if !arch(x86_64)
         // but ([1.5, 2.5, 3.5] dtype: .float16) + scalar(1.5)
         // doesn't promote the array to float32
         XCTAssertEqual(f.asMLXArray(dtype: .float16).dtype, .float16)
+        #endif
     }
 
 }

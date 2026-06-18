@@ -90,5 +90,11 @@ fastlane/test_output
 iOSInjectionProject/
 .swiftpm
 
+# SPM CUDA header dependencies (fetched by scripts/setup-spm-cuda-deps.sh)
+Source/Cmlx/cccl/
+Source/Cmlx/cudnn-frontend/
+Source/Cmlx/cutlass/
+Source/Cmlx/nvtx3/
+
 # VS Code
 .vscode/

@@ -43,8 +43,7 @@ extension Encuda {
             }
 
             let stdArgs = std.map { ["-std=\($0)"] } ?? []
-            let archArgs =
-                ProcessInfo.processInfo.environment["CUDA_ARCH"].map { ["-arch", $0] } ?? []
+            let archArgs = cudaArchArgs()
 
             for input in inputFiles {
                 try clang(args: stdArgs + ["-c", input, "-o", input + ".cudalink.o"])
@@ -82,7 +81,9 @@ extension Encuda {
         func nvcc(args: [String]) throws {
             let process = Process()
             process.executableURL = URL(fileURLWithPath: resolvedNvcc)
-            process.arguments = ["-ccbin=\(resolvedClangpp)"] + (verbose ? ["-v"] : []) + args
+            process.arguments =
+                ["-allow-unsupported-compiler", "-ccbin=\(resolvedClangpp)"]
+                + (verbose ? ["-v"] : []) + args
             try process.run()
             process.waitUntilExitWorkaround()
             guard process.terminationStatus == 0 else {

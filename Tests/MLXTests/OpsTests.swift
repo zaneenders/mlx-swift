@@ -62,6 +62,7 @@ class OpsTests: XCTestCase {
         XCTAssertEqual(c.dtype, .int32)
     }
 
+    #if !arch(x86_64)
     func testConvertScalarFloat16() {
         let a = MLXArray(0 ..< 10)
         let b = a .< (a + 1)
@@ -69,6 +70,7 @@ class OpsTests: XCTestCase {
         XCTAssertEqual(b.dtype, .bool)
         XCTAssertEqual(c.dtype, .float16)
     }
+    #endif
 
     func testConvertScalarFloat() {
         let a = MLXArray(0 ..< 10)

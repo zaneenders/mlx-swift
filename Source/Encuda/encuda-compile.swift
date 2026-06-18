@@ -58,13 +58,13 @@ extension Encuda {
             let includeArgs = includeDirs.flatMap { ["-I", $0] }
             let ccbinArgs = clangppPath.map { ["-ccbin=\($0)"] } ?? []
             let stdArgs = std.map { ["-std=\($0)"] } ?? []
-            let archArgs =
-                ProcessInfo.processInfo.environment["CUDA_ARCH"].map { ["-arch", $0] } ?? []
+            let archArgs = cudaArchArgs()
 
             let process = Process()
             process.executableURL = URL(fileURLWithPath: resolvedNvcc)
             process.arguments =
-                ["-cuda", "-rdc=true", "--expt-relaxed-constexpr"] + stdArgs + ccbinArgs + archArgs
+                ["-cuda", "-rdc=true", "--expt-relaxed-constexpr", "-allow-unsupported-compiler"]
+                + stdArgs + ccbinArgs + archArgs
                 + (verbose ? ["-v"] : []) + includeArgs + inputFiles + ["-o", output]
             try process.run()
             process.waitUntilExitWorkaround()

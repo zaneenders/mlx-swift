@@ -3,7 +3,11 @@
         "mlx",
         "mlx-c",
         "json/single_include/nlohmann",
-        "fmt/include"
+        "fmt/include",
+        "cccl/include",
+        "cudnn-frontend/include",
+        "cutlass/include",
+        "nvtx3/c/include"
     ],
     "exclude": [
         "framework",
@@ -18,6 +22,10 @@
         "fmt/test",
         "fmt/doc",
         "fmt/support",
+        "cccl",
+        "cudnn-frontend",
+        "cutlass",
+        "nvtx3",
         "mlx/benchmarks",
         "mlx/cmake",
         "mlx/docs",

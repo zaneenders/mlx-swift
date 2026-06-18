@@ -117,8 +117,12 @@ let noCudaCmlxExcludes = [
 
         cxxSettings = [
             .unsafeFlags(["-I/usr/local/cuda/include"]),
-            .unsafeFlags(["-I/usr/local/cuda/include/cccl"]),
-            .define("MLX_CCCL_DIR", to: "\"/usr/local/cuda/include/cccl\""),
+            .headerSearchPath("cccl/include"),
+            .define("MLX_CCCL_DIR", to: "\"cccl/include\""),
+            .headerSearchPath("cudnn-frontend/include"),
+            .headerSearchPath("cutlass/include"),
+            .headerSearchPath("nvtx3/c/include"),
+            .define("CUDNN_FRONTEND_SKIP_JSON_LIB"),
         ]
 
         linkerSettings = [
@@ -228,6 +232,11 @@ let cmlx = Target.target(
 
         // vendored library, include header only
         "json",
+        "cccl",
+        "cudnn-frontend",
+        "cutlass",
+        "nvtx3",
+        "mlx-generated/metal",
 
         // vendored library
         "fmt/test",

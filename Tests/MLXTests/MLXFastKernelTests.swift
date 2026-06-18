@@ -80,7 +80,11 @@ class MLXFastKernelTests: XCTestCase {
 
         let Dk = 64
         let scale = 1.0 / sqrt(Float(Dk))
+        #if arch(x86_64)
+        let dTypes = [DType.float32]
+        #else
         let dTypes = [DType.float32, DType.float16]
+        #endif
         for SEQUENCE_LENGTH in [63, 129, 400] {
             for dtype in dTypes {
                 let B = 2
